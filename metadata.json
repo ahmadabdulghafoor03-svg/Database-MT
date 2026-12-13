@@ -1,0 +1,6 @@
+{
+  "name": "Master Printers",
+  "description": "Smart digital office management system for Master Advertisers & Printers with orders, expenses, inventory, purchases, customer database, and reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

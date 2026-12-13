@@ -1,0 +1,192 @@
+{
+  "entities": {
+    "OrderRecord": {
+      "title": "OrderRecord",
+      "description": "A daily customer printing/advertising order and payment record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "customerId": { "type": "string", "description": "Optional linked customer document ID." },
+        "customerName": { "type": "string", "description": "Customer full name." },
+        "customerPhone": { "type": "string", "description": "Customer phone number." },
+        "orderDate": { "type": "string", "description": "Date in YYYY-MM-DD format." },
+        "workDetails": { "type": "string", "description": "Printing or advertising job details." },
+        "quantity": { "type": "number", "description": "Ordered quantity." },
+        "unit": { "type": "string", "description": "Measurement unit (pcs, sq.ft, sets, etc.)." },
+        "totalAmount": { "type": "number", "description": "Total order price." },
+        "amountReceived": { "type": "number", "description": "Amount paid so far." },
+        "remainingBalance": { "type": "number", "description": "Outstanding payment balance." },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "BANK", "ONLINE"] },
+        "orderStatus": { "type": "string", "enum": ["PENDING", "IN_PROGRESS", "COMPLETED", "DELIVERED"] },
+        "notes": { "type": "string", "description": "Additional job notes." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "customerName", "orderDate", "workDetails", "quantity", "totalAmount", "amountReceived", "remainingBalance", "paymentMethod", "orderStatus", "createdAt", "updatedAt"]
+    },
+    "ExpenseRecord": {
+      "title": "ExpenseRecord",
+      "description": "A daily office expense entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string", "enum": ["OFFICE", "TEA_FOOD", "ELECTRICITY", "TRANSPORT", "STAFF", "OTHER"] },
+        "amount": { "type": "number" },
+        "expenseDate": { "type": "string", "description": "Date in YYYY-MM-DD format." },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "category", "amount", "expenseDate", "description", "createdAt", "updatedAt"]
+    },
+    "PurchaseRecord": {
+      "title": "PurchaseRecord",
+      "description": "An office material purchase record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productName": { "type": "string" },
+        "category": { "type": "string", "enum": ["PAPER", "FLEX", "VINYL", "STICKERS", "INK", "TONER", "PRINTING_MATERIALS", "BINDING_MATERIALS", "OFFICE_SUPPLIES"] },
+        "quantity": { "type": "number" },
+        "unitPrice": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "supplierName": { "type": "string" },
+        "purchaseDate": { "type": "string", "description": "Date in YYYY-MM-DD format." },
+        "paymentStatus": { "type": "string", "enum": ["PAID", "PENDING", "PARTIAL"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productName", "category", "quantity", "unitPrice", "totalAmount", "purchaseDate", "paymentStatus", "createdAt", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "A tracked printing material or supply in inventory.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productName": { "type": "string" },
+        "category": { "type": "string", "enum": ["PAPER", "FLEX", "VINYL", "STICKERS", "INK", "TONER", "PRINTING_MATERIALS", "BINDING_MATERIALS", "OFFICE_SUPPLIES"] },
+        "availableStock": { "type": "number" },
+        "minStockLevel": { "type": "number" },
+        "unit": { "type": "string" },
+        "purchasePrice": { "type": "number" },
+        "supplierName": { "type": "string" },
+        "lastPurchaseDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productName", "category", "availableStock", "minStockLevel", "purchasePrice", "createdAt", "updatedAt"]
+    },
+    "PurchaseRequestItem": {
+      "title": "PurchaseRequestItem",
+      "description": "An item on the Things to Purchase list.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "itemName": { "type": "string" },
+        "category": { "type": "string", "enum": ["PAPER", "FLEX", "VINYL", "STICKERS", "INK", "TONER", "PRINTING_MATERIALS", "BINDING_MATERIALS", "OFFICE_SUPPLIES"] },
+        "requiredQuantity": { "type": "number" },
+        "unit": { "type": "string" },
+        "estimatedPrice": { "type": "number" },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "URGENT"] },
+        "purchaseStatus": { "type": "string", "enum": ["NEEDED", "ORDERED", "PURCHASED"] },
+        "supplierName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemName", "category", "requiredQuantity", "estimatedPrice", "priority", "purchaseStatus", "createdAt", "updatedAt"]
+    },
+    "CustomerRecord": {
+      "title": "CustomerRecord",
+      "description": "Customer profile in the business database.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "createdAt", "updatedAt"]
+    },
+    "DailyClosingRecord": {
+      "title": "DailyClosingRecord",
+      "description": "Saved end-of-day business closing summary.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "closingDate": { "type": "string" },
+        "totalCustomers": { "type": "integer" },
+        "totalOrders": { "type": "integer" },
+        "totalSales": { "type": "number" },
+        "totalReceived": { "type": "number" },
+        "totalRemaining": { "type": "number" },
+        "totalExpenses": { "type": "number" },
+        "totalPurchases": { "type": "number" },
+        "netProfit": { "type": "number" },
+        "lowStockCount": { "type": "integer" },
+        "outOfStockCount": { "type": "integer" },
+        "pendingPurchaseCount": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "closingDate", "totalCustomers", "totalOrders", "totalSales", "totalReceived", "totalRemaining", "totalExpenses", "totalPurchases", "netProfit", "lowStockCount", "outOfStockCount", "pendingPurchaseCount", "createdAt", "updatedAt"]
+    },
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Business identity and regional accounting preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessName": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "currencySymbol": { "type": "string" },
+        "taxRatePercent": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessName", "currencySymbol", "taxRatePercent", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderRecord" },
+      "description": "Per-user customer printing and advertising orders."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/ExpenseRecord" },
+      "description": "Per-user daily office expenses."
+    },
+    "/users/{userId}/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/PurchaseRecord" },
+      "description": "Per-user material and supply purchasing history."
+    },
+    "/users/{userId}/inventory/{itemId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "Per-user printing materials stock tracking."
+    },
+    "/users/{userId}/purchase_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/PurchaseRequestItem" },
+      "description": "Per-user Things to Purchase checklist."
+    },
+    "/users/{userId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/CustomerRecord" },
+      "description": "Per-user customer database."
+    },
+    "/users/{userId}/daily_closings/{closingId}": {
+      "schema": { "$ref": "#/entities/DailyClosingRecord" },
+      "description": "Per-user saved daily closing reports."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/BusinessSettings" },
+      "description": "Per-user business profile and currency settings."
+    }
+  }
+}
